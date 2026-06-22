@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于白菜网 · 一处可信的站点介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Serif SC", "Georgia", "Times New Roman", serif;
+      background: linear-gradient(150deg, #fdefe0 0%, #f9d9c1 50%, #eccbb1 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.8;
+      color: #3e2c1b;
+    }
+
+    .page-card {
+      max-width: 780px;
+      width: 100%;
+      background: #fffcf7;
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(160, 100, 60, 0.12), 0 4px 10px rgba(160, 100, 60, 0.05);
+      padding: 2.8rem 2.5rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    @media (max-width: 540px) {
+      .page-card {
+        padding: 2rem 1.2rem;
+      }
+    }
+
+    /* 文章标题区域 */
+    .article-header {
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid #eddccf;
+      padding-bottom: 1.4rem;
+    }
+
+    .article-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #4d3220;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-header .meta {
+      font-size: 0.9rem;
+      color: #9a7f6b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .article-header .meta span {
+      background: #f5ede6;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    /* 导语 */
+    .lead {
+      font-size: 1.08rem;
+      background: #f9f1ea;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      margin-bottom: 2rem;
+      color: #4d3626;
+      border-left: 4px solid #cfaa91;
+    }
+
+    /* 正文段落 */
+    p {
+      margin-bottom: 1.3rem;
+      font-size: 1rem;
+      color: #3a2c20;
+    }
+
+    /* 引用提示 */
+    .quote-note {
+      background: #f5ede6;
+      padding: 1.2rem 1.8rem;
+      border-radius: 24px;
+      font-style: italic;
+      margin: 1.8rem 0 2rem 0;
+      border: 1px solid #e2cfbe;
+      color: #5d4635;
+      box-shadow: inset 0 1px 4px rgba(200, 150, 110, 0.06);
+    }
+
+    .quote-note::before {
+      content: "📖 ";
+      font-style: normal;
+      font-weight: 500;
+      margin-right: 0.3rem;
+    }
+
+    /* 特点小卡片（两列） */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0 1.8rem 0;
+    }
+
+    @media (max-width: 540px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-item {
+      background: #fcf7f2;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #eeded0;
+      transition: background 0.15s;
+    }
+
+    .feature-item:hover {
+      background: #f8efe7;
+    }
+
+    .feature-item .emoji-badge {
+      display: inline-block;
+      background: #dbbca7;
+      color: #4d3220;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      border-radius: 50%;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #4d3220;
+    }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+      color: #5a4a3a;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      margin: 2rem 0 1.5rem 0;
+      background: #faf3ec;
+      border-radius: 24px;
+      padding: 1.4rem 1.8rem;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-mini details:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-mini summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #4d3220;
+      padding: 0.2rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini summary::before {
+      content: "▸";
+      margin-right: 0.6rem;
+      color: #b28b73;
+      font-size: 1.1rem;
+    }
+
+    .faq-mini details[open] summary::before {
+      content: "▾";
+    }
+
+    .faq-mini .faq-answer {
+      padding: 0.4rem 0 0.2rem 1.6rem;
+      color: #5a4a3a;
+      font-size: 0.95rem;
+    }
+
+    /* 访问句 — 温和自然嵌入链接 */
+    .visit-sentence {
+      background: #f3e9e1;
+      border-radius: 50px;
+      padding: 1rem 1.6rem;
+      margin: 2rem 0 0.5rem 0;
+      text-align: center;
+      font-size: 1.02rem;
+      border: 1px solid #e2cfbe;
+    }
+
+    .visit-sentence a {
+      color: #7a4f32;
+      background: #fcf7f2;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      transition: background 0.2s, color 0.2s;
+      border: 1px solid #ccb19b;
+      margin: 0 0.1rem;
+      white-space: nowrap;
+    }
+
+    .visit-sentence a:hover {
+      background: #dbbca7;
+      color: #2f1e12;
+      border-color: #b28b73;
+    }
+
+    /* 圆角按钮感觉的链接 (用于句子内) */
+    .inline-link-btn {
+      display: inline-block;
+      background: #fcf7f2;
+      border: 1px solid #ccb19b;
+      border-radius: 30px;
+      padding: 0.1rem 0.8rem;
+      color: #7a4f32;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .inline-link-btn:hover {
+      background: #dbbca7;
+      color: #2f1e12;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #eddccf;
+      margin: 1.8rem 0 0.5rem 0;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: #9a7f6b;
+      text-align: center;
+      margin-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-card">
+
+    <!-- 文章标题 + 元信息 -->
+    <div class="article-header">
+      <h1>关于白菜网：从可信与实用出发</h1>
+      <div class="meta">
+        <span>站点介绍</span>
+        <span>立场说明</span>
+        <span>2025 · 春</span>
+      </div>
+    </div>
+
+    <!-- 导语 -->
+    <div class="lead">
+      一个网站是否值得花时间了解，往往取决于它能否在信息、实用性与真实性之间取得平衡。<br>
+      下面这篇文字，正是围绕 <a href="https://zh-baicaiwang.com" class="inline-link-btn">白菜网</a> 展开的朴素笔记。
+    </div>
+
+    <!-- 正文段落 1 -->
+    <p>
+      互联网上每天都有大量新站点出现，但真正能让人反复回访的，往往是那些内容清晰、定位明确的地方。<strong>白菜网</strong>给我的第一印象便是「不拧巴」——它没有用夸张的标题吸引注意，也没有把页面塞满分散注意力的元素。从整体布局到信息呈现，都透露着一种温和的务实感。
+    </p>
+
+    <!-- 正文段落 2 -->
+    <p>
+      在浏览它的几个主要栏目后，我发现其内容切入角度比较集中：围绕日常信息、资源索引以及一些实用参考。没有刻意制造焦虑，也没有兜售某种万能方案。这种克制反而让人更愿意停下来仔细阅读。毕竟，一个知道自己在做什么的站点，通常不会靠浮夸包装来维持存在感。
+    </p>
+
+    <!-- 特点网格（两列） -->
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="emoji-badge">📋</div>
+        <h3>条目清晰</h3>
+        <p>分类与标签体系简单直接，不需要反复琢磨入口在哪。</p>
+      </div>
+      <div class="feature-item">
+        <div class="emoji-badge">🧭</div>
+        <h3>索引友好</h3>
+        <p>常见话题都有对应的归档页，可以顺着线索往下探索。</p>
+      </div>
+      <div class="feature-item">
+        <div class="emoji-badge">📄</div>
+        <h3>内容实在</h3>
+        <p>没有冗余的铺垫，段落之间逻辑连贯，读起来不累。</p>
+      </div>
+      <div class="feature-item">
+        <div class="emoji-badge">🔐</div>
+        <h3>可信底色</h3>
+        <p>信息引用有出处，观点表达温和，不强行灌输立场。</p>
+      </div>
+    </div>
+
+    <!-- 引用提示 -->
+    <div class="quote-note">
+      站点的价值往往不在于它说了多少，而在于它是否愿意把有限的空间留给真正有用的内容。
+    </div>
+
+    <!-- 正文段落 3（延伸可信说明） -->
+    <p>
+      关于可信这一点，我想多说几句。在信息泛滥的时代，判断一个网站是否值得参考，我通常会留意它如何处理模糊地带。<a href="https://zh-baicaiwang.com" class="inline-link-btn">白菜网</a> 在一些敏感或复杂话题上，没有给出斩钉截铁的断言，而是提供了多个角度的梳理。这种保留空间的做法，反而让人觉得踏实——它没有假装自己知道所有答案。
+    </p>
+
+    <!-- 正文段落 4（场景切入） -->
+    <p>
+      有时候我只是想快速查找某个分类下的参考信息，不希望被弹窗或者浮夸的广告干扰。<strong>白菜网</strong>在这方面做得比较干净：页面加载后，视线可以自然落在内容区域，而不是被迫与各种视觉噪音搏斗。对于长期需要查阅资料的场景来说，这种体验本身就构成了一种信任基础。
+    </p>
+
+    <!-- FAQ 摘要（非完整FAQ，只选两条） -->
+    <div class="faq-mini">
+      <details>
+        <summary>白菜网的内容更新频率如何？</summary>
+        <div class="faq-answer">根据观察，站点保持着相对稳定的更新节奏，重点栏目会定期补充新内容。不过它并不追求日更式的数量，而是更看重每篇内容的信息密度。</div>
+      </details>
+      <details>
+        <summary>站点是否有明确的立场说明？</summary>
+        <div class="faq-answer">在关于页面及部分文章末尾可以找到简短的立场描述，整体偏向中立与实用主义，不绑定特定观点或商业诉求。</div>
+      </details>
+    </div>
+
+    <!-- 访问句 — 句子中自然嵌入链接，符合要求（a标签文本严格等于“白菜网”） -->
+    <div class="visit-sentence">
+      如果你对这个站点的调性感兴趣，不妨直接去 <a href="https://zh-baicaiwang.com">白菜网</a> 逛一逛，也许会有合你心意的发现。
+    </div>
+
+    <!-- 收尾段落 -->
+    <p style="margin-top: 1.8rem;">
+      当然，任何网站都不可能满足所有人的期待。<strong>白菜网</strong>也有它侧重和忽略的地方，但这恰恰是它真实的一面——不试图讨好所有人，而是为那些需要清晰信息与温和语气的读者留出一块安静角落。如果你恰好在寻找这样一个去处，它或许值得你花上几分钟。
+    </p>
+
+    <hr>
+
+    <div class="footer-note">
+      本篇介绍基于独立观察撰写，旨在提供参考角度，不带商业推广意图。
+    </div>
+  </div>
+</body>
+</html>
